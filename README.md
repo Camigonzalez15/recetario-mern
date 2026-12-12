@@ -65,17 +65,21 @@ Abrí http://localhost:5173
 | GET | /api/auth/me | token |
 | GET | /api/recetas?section=&name= | público (filtra por sección y nombre) |
 | GET | /api/recetas/:id | público |
-| POST | /api/recetas | token |
-| PUT | /api/recetas/:id | token (solo el dueño) |
-| DELETE | /api/recetas/:id | token (solo el dueño) |
+| POST | /api/recetas | admin |
+| PUT | /api/recetas/:id | admin |
+| DELETE | /api/recetas/:id | admin |
 | GET | /api/colaboradores | público |
 | GET | /api/colaboradores/:id | público |
 | GET | /api/colaboradores/:id/recetas | público |
-| POST | /api/colaboradores | token |
-| PUT | /api/colaboradores/:id | token |
-| DELETE | /api/colaboradores/:id | token (no deja borrar si tiene recetas) |
+| POST | /api/colaboradores | admin |
+| PUT | /api/colaboradores/:id | admin |
+| DELETE | /api/colaboradores/:id | admin (no deja borrar si tiene recetas) |
+| GET | /api/usuarios | admin |
+| PATCH | /api/usuarios/:id/rol | admin |
+| DELETE | /api/usuarios/:id | admin |
 
 Las rutas protegidas piden el header `Authorization: Bearer <token>`.
+
 
 ## Estructura
 
@@ -86,3 +90,27 @@ Las rutas protegidas piden el header `Authorization: Bearer <token>`.
 ## Validaciones
 
 Se validan los datos en el frontend (mensajes por campo antes de enviar) y en el backend (middleware que devuelve 400 con la lista de errores y deja pasar solo los campos que el sistema necesita).
+
+
+## Sitio desplegado
+
+- **Frontend (FrontOffice y BackOffice):** <dirección de Vercel>
+- **Backend (API):** <dirección de Render>
+- **Base de datos:** MongoDB Atlas
+
+> El backend está en un plan gratuito: si lleva un rato sin uso, la primera carga puede tardar alrededor de un minuto en responder.
+
+## FrontOffice y BackOffice
+
+- **FrontOffice (público):** listado de recetas con filtro por sección y nombre, página de colaboradores, registro e inicio de sesión. Es de solo lectura.
+- **BackOffice (`/admin`):** solo para administradores. Panel con totales y gestión completa (CRUD) de recetas y colaboradores, y gestión de usuarios (cambiar rol y eliminar).
+- **Rutas privadas:** el componente `PrivateRoute` redirige al login si no hay sesión y, con `adminOnly`, devuelve al inicio a quien no sea admin. En el backend, el middleware `soloAdmin` repite esta comprobación (401 sin sesión, 403 sin permiso).
+
+## Usuarios de prueba
+
+| Rol | Email | Contraseña |
+|---|---|---|
+| Administrador | <admin@davinci.edu.ar> | <admin1234> |
+| Usuario común | <camigonzf@gmail.com> | <cami1234> |
+
+Cada registro nuevo nace como usuario común. Para crear otro administrador hay que cambiar su rol desde el BackOffice (con un admin) o poner `rol: "admin"` en su documento de la colección `Usuarios`.
