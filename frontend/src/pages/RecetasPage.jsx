@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useRecetas } from '../hooks/useRecetas.js';
 import { SECCIONES } from '../utils/constants.js';
 import RecetaCard from '../components/RecetaCard.jsx';
+import { SkeletonGrid } from '../components/Cargando.jsx';
 import Alert from '../components/Alert.jsx';
 
 export default function RecetasPage() {
@@ -41,16 +42,23 @@ export default function RecetasPage() {
       </form>
 
       <Alert message={error} />
-      {loading && <p className="muted">Cargando recetas...</p>}
+
+      {loading && <SkeletonGrid />}
+
+      {!loading && !error && (
+        <p className="count">{recetas.length} {recetas.length === 1 ? 'receta' : 'recetas'}</p>
+      )}
       {!loading && !error && recetas.length === 0 && (
         <p className="muted">No hay recetas para mostrar con esos filtros.</p>
       )}
 
-      <div className="grid">
-        {recetas.map((r) => (
-          <RecetaCard key={r._id} receta={r} />
-        ))}
-      </div>
+      {!loading && (
+        <div className="grid">
+          {recetas.map((r) => (
+            <RecetaCard key={r._id} receta={r} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

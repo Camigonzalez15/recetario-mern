@@ -6,6 +6,7 @@ import { validarReceta } from '../utils/validators.js';
 import { SECCIONES } from '../utils/constants.js';
 import FormField from '../components/FormField.jsx';
 import Alert from '../components/Alert.jsx';
+import { useToast } from '../context/ToastContext.jsx';
 
 const VACIO = {
   name: '', section: 'postres', description: '', ingredients: '', img: '', link: '', collaboratorId: ''
@@ -16,6 +17,7 @@ export default function RecetaFormPage() {
   const { id } = useParams();
   const esEdicion = Boolean(id);
   const navigate = useNavigate();
+  const { toast } = useToast();
 
   const [form, setForm] = useState(VACIO);
   const [colaboradores, setColaboradores] = useState([]);
@@ -59,6 +61,7 @@ export default function RecetaFormPage() {
     try {
       if (esEdicion) await actualizarReceta(id, form);
       else await crearReceta(form);
+      toast(esEdicion ? 'Receta actualizada' : 'Receta creada');
       navigate('/admin/recetas');
     } catch (err) {
       setErrorServidor({ message: err.message, errors: err.errors });

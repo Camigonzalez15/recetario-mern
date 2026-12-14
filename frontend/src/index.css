@@ -126,3 +126,38 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); o
   .admin-sidebar { width: 100%; height: auto; position: static; }
   .admin-sidebar nav { flex-direction: row; flex-wrap: wrap; }
 }
+
+/* ---------- Transiciones y animaciones ---------- */
+@keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.container > *, .admin-content > * { animation: fade-in 0.25s ease both; }
+.btn { transition: background 0.18s, transform 0.1s, opacity 0.18s; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.card { transition: transform 0.18s, box-shadow 0.18s; }
+.card:hover { transform: translateY(-3px); }
+.table tbody tr { transition: background 0.15s; }
+.table tbody tr:hover { background: var(--secondary-bg); }
+.count { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+
+/* ---------- Avisos (toasts) ---------- */
+.toasts { position: fixed; bottom: 1.25rem; right: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; z-index: 100; max-width: min(92vw, 380px); }
+.toast { display: flex; align-items: center; gap: 0.75rem; background: var(--text); color: #fff; padding: 0.75rem 1rem; border-radius: 10px; box-shadow: var(--shadow); animation: toast-in 0.25s ease; }
+.toast span:first-child { flex: 1; }
+.toast-error { background: var(--danger); }
+.toast-action { background: none; border: none; color: #ffd9b8; font-weight: 700; cursor: pointer; text-decoration: underline; }
+.toast-close { background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; opacity: 0.7; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Estados de carga ---------- */
+.cargando { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; color: var(--muted); padding: 1rem 0; }
+.spinner { width: 18px; height: 18px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: giro 0.8s linear infinite; }
+@keyframes giro { to { transform: rotate(360deg); } }
+.skeleton { background: linear-gradient(90deg, #efe7e0 25%, #f9f5f1 50%, #efe7e0 75%); background-size: 200% 100%; animation: brillo 1.4s ease infinite; border-radius: 6px; }
+@keyframes brillo { to { background-position: -200% 0; } }
+.skeleton-img { aspect-ratio: 16 / 9; border-radius: 0; }
+.skeleton-line { height: 14px; margin-bottom: 0.5rem; }
+.skeleton-line.short { width: 60%; }
+.skeleton-card:hover { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
